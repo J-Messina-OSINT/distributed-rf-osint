@@ -1,0 +1,36 @@
+; Distributed RF-OSINT: Sanitized ASL3 IAX2 Config (Tailscale-Bound)
+; Repo: https://github.com/J-Messina-OSINT/distributed-rf-osint
+; Copy to /etc/asterisk/iax.conf and replace placeholder IPs/secrets locally.
+
+[general]
+bindport = 4569
+bindaddr = 100.64.0.10        ; Replace with this node's tailscale0 IP
+disallow = all
+allow = ulaw
+allow = gsm
+jitterbuffer = yes
+forcejitterbuffer = yes
+dropcount = 2
+maxjitterbuffer = 4000
+maxjitterinterps = 10
+resyncthreshold = 1000
+maxexcessbuffer = 80
+minexcessbuffer = 10
+jittershrinkrate = 1
+tos = ef
+autokill = yes
+delayreject = yes
+
+; Defense-in-depth: accept peering only from Tailscale CGNAT space
+deny = 0.0.0.0/0.0.0.0
+permit = 100.64.0.0/255.192.0.0
+
+[radio-private]
+type = friend
+host = dynamic
+context = radio-secure
+auth = md5
+secret = REPLACE_WITH_STRONG_SHARED_SECRET
+transfer = no
+deny = 0.0.0.0/0.0.0.0
+permit = 100.64.0.0/255.192.0.0

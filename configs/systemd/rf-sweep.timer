@@ -1,0 +1,10 @@
+[Unit]
+Description=Schedule Distributed RF-OSINT Passive Spectrum Sweeps
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=1min
+Unit=rf-sweep.service
+
+[Install]
+WantedBy=timers.target

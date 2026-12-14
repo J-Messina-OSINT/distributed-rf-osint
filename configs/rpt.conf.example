@@ -1,0 +1,33 @@
+; Distributed RF-OSINT: Sanitized ASL3 Private Node Template
+; Repo: https://github.com/J-Messina-OSINT/distributed-rf-osint
+; Copy to /etc/asterisk/rpt.conf and customize node IDs, callsign, and IPs.
+
+[1991]                        ; Private node range: 1000-1999
+rxchannel = SimpleUSB/1991
+duplex = 0                    ; 0 = half-duplex simplex (SHARI PiHatV)
+erxgain = -3
+etxgain = 3
+
+; FCC Part 97 Station Identification (replace N0CALL with your licensed callsign)
+idrecording = |iN0CALL
+idtime = 540000               ; 9 minutes (ms)
+politeid = 30000
+
+; Minimize RF chatter and keep node off public directories
+telemdefault = 0              ; Disable telemetry announcements by default
+nounkeyct = 1                 ; No courtesy tone
+holdofftelem = 1
+; statpost_program intentionally omitted so node does not report publicly
+
+; Node controls
+functions = functions
+link_functions = functions
+hangtime = 100
+althangtime = 100
+totime = 180000               ; 3-minute TX timeout (ms)
+
+[nodes]
+; Format: <node> = radio@<tailscale_ip>:4569/<node>,NONE
+1991 = radio@100.64.0.10:4569/1991,NONE    ; Stationary Node A
+1992 = radio@100.64.0.11:4569/1992,NONE    ; Stationary Node B
+1993 = radio@100.64.0.12:4569/1993,NONE    ; Mobile Node (Vehicle)

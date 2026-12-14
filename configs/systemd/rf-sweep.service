@@ -1,0 +1,17 @@
+[Unit]
+Description=Distributed RF-OSINT Passive RTL-SDR Sweep Logger
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=pi
+Group=plugdev
+EnvironmentFile=-/etc/rf-osint/sweep.env
+ExecStart=/opt/distributed-rf-osint/scripts/sweep-logger.sh
+Nice=10
+CPUQuota=40%
+IOSchedulingClass=best-effort
+IOSchedulingPriority=6
+NoNewPrivileges=true
+PrivateTmp=true

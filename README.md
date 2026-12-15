@@ -5,6 +5,8 @@ ASL3 + USB SDR + Tailscale + Starlink
 
 **Ecosystem:** [Start Here: OSINT](https://github.com/J-Messina-OSINT/osint-start-here) *(Foundations Hub)* | `distributed-rf-osint` *(RF / SDR Spoke)* | [Russian Dark-Web CTI](https://github.com/J-Messina-OSINT/ru-darkweb-cti)
 
+---
+
 A sanitized reference architecture for distributed RF Open Source Intelligence (RF-OSINT) and resilient amateur radio communications. This project pairs passive USB SDR collection with AllStarLink v3 (`ASL3`), SHARI PiHatV nodes, Tailscale, and Starlink across stationary and mobile vantage points without exposing inbound ports to the public internet.
 
 > **Legal & Compliance Notice:** This repository is an educational proof-of-concept for licensed amateur radio operators and OSINT practitioners. Passive RF monitoring is strictly separate from active transmission. Ensure all deployments comply with local, state, and federal regulations, including FCC Part 97 (unencrypted amateur RF, proper station identification, and authorized frequencies).

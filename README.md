@@ -1,8 +1,6 @@
 # distributed-rf-osint
 ASL3 + USB SDR + Tailscale + Starlink
 
-# distributed-rf-osint
-
 **Ecosystem:** [Start Here: OSINT](https://github.com/J-Messina-OSINT/osint-start-here) *(Foundations Hub)* | `distributed-rf-osint` *(RF / SDR Spoke)* | [Russian Dark-Web CTI](https://github.com/J-Messina-OSINT/ru-darkweb-cti)
 
 ---

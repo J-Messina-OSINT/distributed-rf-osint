@@ -13,7 +13,7 @@ Residential and mobile Starlink links sit behind CGNAT (`100.64.0.0/10`), meanin
 ## Tailscale Mesh Traversal
 
 * **Outbound-Initiated Tunnels:** Tailscale establishes encrypted WireGuard tunnels outbound through CGNAT using NAT traversal (and DERP relays as fallback), keeping stationary and mobile nodes reachable even across Starlink cell handoffs.
-* **Stable Private Addressing:** Every node receives a consistent `100.x.y.z` Tailscale IP, allowing static peering in `configs/rpt.conf` and deterministic pulls in `scripts/pull-artifacts.sh`.
+* **Stable Private Addressing:** Every node receives a consistent `100.x.y.z` Tailscale IP, allowing static peering in `/etc/asterisk/rpt.conf` (built from `configs/rpt.conf.example`) and deterministic pulls in `scripts/pull-artifacts.sh`.
 
 ---
 
@@ -32,6 +32,8 @@ Edit `/etc/ssh/sshd_config` on each node to disable password logins and listen o
 Restart SSH after verifying active Tailscale connectivity:
 
     sudo systemctl restart ssh
+
+> **Boot-Race Prevention:** Before binding `sshd` or Asterisk strictly to a `tailscale0` IP on a headless node, add a systemd drop-in (`sudo systemctl edit ssh` and `sudo systemctl edit asterisk`) with `After=tailscaled.service` and `Wants=tailscaled.service` under `[Unit]` so neither daemon starts before `tailscale0` is ready. Test a clean reboot with local console access available first.
 
 ### 2. Asterisk IAX2 (`ASL3`)
 In `/etc/asterisk/iax.conf`, set `bindaddr` to the node's Tailscale IP and apply explicit allow/deny ACLs:
@@ -58,5 +60,5 @@ If running a browser waterfall or local decoder dashboard, bind it to `127.0.0.1
 
 ## Bandwidth Discipline Over Satellite Links
 
-* Sync compact `rtl_power` CSVs, decoded JSON logs, and squelch-gated clips via `rsync` (`scripts/pull-artifacts.sh`).
+* Sync compact `rtl_power` CSVs and decoded JSON logs via `rsync` (`scripts/pull-artifacts.sh`). Add extra `--include` patterns only when you explicitly want squelch-gated audio clips synced.
 * Avoid continuous raw IQ streaming over Starlink, especially on battery-backed or roaming plans.

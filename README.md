@@ -41,9 +41,9 @@ Most SDR setups stop at a single dongle attached to a local laptop, while AllSta
 
 * **Zero Inbound Port Exposure:** Starlink operates behind Carrier-Grade NAT (CGNAT). Tailscale establishes encrypted, outbound-initiated WireGuard tunnels with no port forwarding required. Management, sync, and telemetry services bind strictly to `tailscale0` (`100.x.y.z`) or `127.0.0.1`.
 
-* **Edge Bash, Central Python:** Lightweight Bash scripts handle scheduled spectrum sweeps, log rotation, and SSH/`rsync` pulls on Raspberry Pi edge nodes. Python handles baseline anomaly detection, cross-node timestamp correlation, and artifact sanitization on the analyst workstation.
+* **Edge Bash, Central Python:** Lightweight Bash scripts handle scheduled UTC spectrum sweeps, log rotation, and SSH/`rsync` pulls from Raspberry Pi edge nodes. Python handles baseline anomaly detection and cross-node timestamp correlation on the analyst workstation.
 
-* **Bandwidth & Power Hygiene:** Nodes sync compact structured logs (CSV/JSON) and squelch-gated clips instead of continuous raw IQ streams, preserving microSD longevity and battery/Starlink budgets.
+* **Bandwidth & Power Hygiene:** Nodes sync compact structured logs (`*.csv` and `*.json` via `scripts/pull-artifacts.sh`) instead of continuous raw IQ streams, preserving microSD longevity and battery/Starlink budgets.
 
 ---
 
@@ -90,7 +90,13 @@ Most SDR setups stop at a single dongle attached to a local laptop, while AllSta
 1. **Clone the repository:** Run `git clone https://github.com/J-Messina-OSINT/distributed-rf-osint.git` and enter the directory.
 2. **Provision edge nodes:** Install Raspberry Pi OS and `ASL3`, join each Pi to your Tailscale tailnet, disable SSH password auth, and bind `sshd` and internal services to the node's `tailscale0` IP (`100.x.y.z`).
 3. **Configure templates locally:** Copy `configs/rpt.conf.example` and `configs/iax.conf.example` to live `.conf` files on each node and populate your private node IDs, Tailscale IPs, and authorized 2m simplex settings. Live `*.conf` files, keys, and captures stay ignored via `.gitignore`.
-4. **Deploy sweeps & pull artifacts:** Install or clone this repository to `/opt/distributed-rf-osint` on each Pi, mark the script executable (`chmod +x /opt/distributed-rf-osint/scripts/sweep-logger.sh`), install `configs/systemd/rf-sweep.service` and `rf-sweep.timer` for rolling `rtl_power` baselines, pull logs with `scripts/pull-artifacts.sh` over Tailscale SSH, and run `analysis/baseline_anomaly.py` locally.
+4. **Deploy sweeps & pull artifacts:** Install or clone this repository to `/opt/distributed-rf-osint` on each Pi, set a sanitized `NODE_ID` (such as `NODE_ID=node-alpha`) inside `/etc/rf-osint/sweep.env` so raw Pi hostnames do not propagate into filenames, mark the script executable (`chmod +x /opt/distributed-rf-osint/scripts/sweep-logger.sh`), and enable `configs/systemd/rf-sweep.service` + `rf-sweep.timer`. Define your private node list in gitignored `scripts/nodes.env`, pull logs with `scripts/pull-artifacts.sh`, and test the Python pipeline offline with `samples/sample_sweep.csv`:
+
+```bash
+python3 analysis/baseline_anomaly.py samples/sample_sweep.csv --node node-a --out artifacts/node_a.json
+python3 analysis/baseline_anomaly.py samples/sample_sweep.csv --node node-b --out artifacts/node_b.json
+python3 analysis/correlate_nodes.py artifacts/node_a.json artifacts/node_b.json --out artifacts/correlated.json
+```
 
 ---
 

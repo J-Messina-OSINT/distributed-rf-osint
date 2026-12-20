@@ -8,7 +8,7 @@ Reference notes for running a third roaming node (e.g., private node `1993`) in 
 
 * **Starlink Mini DC Stability:** The Starlink Mini accepts 12V–48V DC (~25–40W average, up to 60W peak). Standard 12V vehicle outlets frequently sag under load or when the engine is off, triggering dish reboots.
 * **Step-Up Regulation:** Use a fused 12V-to-24V or 12V-to-30V DC-DC boost converter (or a short, heavy-gauge 100W USB-C PD cable rated for 20V/5A) to eliminate cable voltage drop.
-* **Dedicated Pi Power:** Power the Raspberry Pi from a regulated 5V/3A+ buck converter or inline battery pack—never share an unregulated vehicle accessory socket prone to starter cranking drops.
+* **Dedicated Pi Power:** Power the Raspberry Pi from a regulated 5V/3A+ buck converter or inline battery pack; never share an unregulated vehicle accessory socket prone to starter cranking drops.
 
 ---
 

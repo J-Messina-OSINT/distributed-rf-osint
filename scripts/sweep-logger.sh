@@ -42,7 +42,7 @@ cleanup() {
 trap cleanup EXIT
 
 echo "[INFO] Starting sweep on ${NODE_ID} (${FREQ_RANGE}, ${DURATION}, gain=${GAIN})..."
-rtl_power \
+TZ=UTC rtl_power \
   -d "$DEVICE_INDEX" \
   -f "$FREQ_RANGE" \
   -i "$INTEGRATION" \

@@ -46,9 +46,10 @@ fi
 RSYNC_OPTS=(
   -az
   --timeout=20
-  --include='*.csv'
   --exclude='.*'
   --exclude='*.tmp'
+  --include='*.csv'
+  --include='*.json'
   --exclude='*'
 )
 if [ "$DELETE_REMOTE" = "true" ]; then

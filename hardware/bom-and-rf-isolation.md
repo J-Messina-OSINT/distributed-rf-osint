@@ -24,7 +24,7 @@ Co-locating a transmitter (`SA818-V`) and a wideband receiver (RTL-SDR) on the s
 * **Physical Spacing:** Maximize separation between the transmitting 2m whip and the SDR receive antenna (ideally vertical separation or opposite sides of the structure).
 * **Transmit Power Discipline:** Run the `SA818-V` on low power (~0.5W) for local handheld coverage. Avoid keying up a 5W+ handheld radio within a few feet of an unattenuated SDR antenna.
 * **Inline Filtering:** Add a broadcast FM notch filter (88–108 MHz) ahead of the RTL-SDR to prevent nearby commercial broadcast towers from raising the noise floor across VHF sweeps.
-* **USB & Audio Isolation:** Plug the RTL-SDR into a standard Pi USB port—never into a reserved SHARI audio header. Pin ALSA soundcard indices so `ASL3` (`SimpleUSB`) never shifts when an SDR dongle is added or rebooted. Use a powered USB hub if running multiple SDR dongles.
+* **USB & Audio Isolation:** Plug the RTL-SDR into a standard Pi USB port; never into a reserved SHARI audio header. Pin ALSA soundcard indices so `ASL3` (`SimpleUSB`) never shifts when an SDR dongle is added or rebooted. Use a powered USB hub if running multiple SDR dongles.
 
 ---
 

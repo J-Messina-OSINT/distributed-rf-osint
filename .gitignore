@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local RF node configs & pulled sweep artifacts (OPSEC)
+nodes.env
+artifacts/

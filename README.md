@@ -90,7 +90,7 @@ Most SDR setups stop at a single dongle attached to a local laptop, while AllSta
 1. **Clone the repository:** Run `git clone https://github.com/J-Messina-OSINT/distributed-rf-osint.git` and enter the directory.
 2. **Provision edge nodes:** Install Raspberry Pi OS and `ASL3`, join each Pi to your Tailscale tailnet, disable SSH password auth, and bind `sshd` and internal services to the node's `tailscale0` IP (`100.x.y.z`).
 3. **Configure templates locally:** Copy `configs/rpt.conf.example` and `configs/iax.conf.example` to live `.conf` files on each node and populate your private node IDs, Tailscale IPs, and authorized 2m simplex settings. Live `*.conf` files, keys, and captures stay ignored via `.gitignore`.
-4. **Deploy sweeps & pull artifacts:** Install `scripts/sweep-logger.sh` with its `systemd` timer for rolling `rtl_power` baselines, pull logs with `scripts/pull-artifacts.sh` over Tailscale SSH, and run `analysis/baseline_anomaly.py` locally.
+4. **Deploy sweeps & pull artifacts:** Install or clone this repository to `/opt/distributed-rf-osint` on each Pi, mark the script executable (`chmod +x /opt/distributed-rf-osint/scripts/sweep-logger.sh`), install `configs/systemd/rf-sweep.service` and `rf-sweep.timer` for rolling `rtl_power` baselines, pull logs with `scripts/pull-artifacts.sh` over Tailscale SSH, and run `analysis/baseline_anomaly.py` locally.
 
 ---
 

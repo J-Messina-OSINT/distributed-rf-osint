@@ -7,6 +7,7 @@ Wants=network-online.target
 Type=oneshot
 User=pi
 Group=plugdev
+StateDirectory=rf-osint
 EnvironmentFile=-/etc/rf-osint/sweep.env
 ExecStart=/opt/distributed-rf-osint/scripts/sweep-logger.sh
 Nice=10

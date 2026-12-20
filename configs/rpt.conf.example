@@ -1,6 +1,7 @@
 ; Distributed RF-OSINT: Sanitized ASL3 Private Node Template
 ; Repo: https://github.com/J-Messina-OSINT/distributed-rf-osint
-; Copy to /etc/asterisk/rpt.conf and customize node IDs, callsign, and IPs.
+; Merge these stanzas into /etc/asterisk/rpt.conf (preserve ASL3's default [functions] stanza)
+; and customize node IDs, callsign, Tailscale IPs, and the shared IAX2 secret from iax.conf.
 
 [1991]                        ; Private node range: 1000-1999
 rxchannel = SimpleUSB/1991
@@ -27,7 +28,8 @@ althangtime = 100
 totime = 180000               ; 3-minute TX timeout (ms)
 
 [nodes]
-; Format: <node> = radio@<tailscale_ip>:4569/<node>,NONE
-1991 = radio@100.64.0.10:4569/1991,NONE    ; Stationary Node A
-1992 = radio@100.64.0.11:4569/1992,NONE    ; Stationary Node B
-1993 = radio@100.64.0.12:4569/1993,NONE    ; Mobile Node (Vehicle)
+; Format: <node> = radio-private:<shared_secret>@<tailscale_ip>:4569/<node>,NONE
+; Matches the [radio-private] stanza and secret configured in /etc/asterisk/iax.conf.
+1991 = radio-private:REPLACE_WITH_STRONG_SHARED_SECRET@100.64.0.10:4569/1991,NONE    ; Stationary Node A
+1992 = radio-private:REPLACE_WITH_STRONG_SHARED_SECRET@100.64.0.11:4569/1992,NONE    ; Stationary Node B
+1993 = radio-private:REPLACE_WITH_STRONG_SHARED_SECRET@100.64.0.12:4569/1993,NONE    ; Mobile Node (Vehicle)
